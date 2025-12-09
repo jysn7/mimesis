@@ -1,6 +1,165 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+@layer base {
+  :root {
+    --background: #0A0A0A;
+    --foreground: #F5F3F0;
+
+    --card: #151515;
+    --card-foreground: #F5F3F0;
+
+    --popover: #151515;
+    --popover-foreground: #F5F3F0;
+
+    --primary: #E8E4DF;
+    --primary-foreground: #0A0A0A;
+
+    --secondary: #1F1F1F;
+    --secondary-foreground: #F5F3F0;
+
+    --muted: #262626;
+    --muted-foreground: #9D9692;
+
+    --accent: #E8E4DF;
+    --accent-foreground: #0A0A0A;
+
+    --destructive: #EF4444;
+    --destructive-foreground: #F5F3F0;
+
+    --border: #333333;
+    --input: #333333;
+    --ring: #E8E4DF;
+
+    --radius: 0rem;
+
+    --sidebar-background: #0F0F0F;
+    --sidebar-foreground: #F5F3F0;
+    --sidebar-primary: #E8E4DF;
+    --sidebar-primary-foreground: #0A0A0A;
+    --sidebar-accent: #1F1F1F;
+    --sidebar-accent-foreground: #F5F3F0;
+    --sidebar-border: #333333;
+    --sidebar-ring: #E8E4DF;
+
+    /* Custom tokens */
+    --cream: #E8E4DF;
+    --cream-foreground: #0A0A0A;
+  }
+
+  [data-theme="light"] {
+    --background: #E8E4DF;
+    --foreground: #1A1A1A;
+
+    --card: #F5F1ED;
+    --card-foreground: #1A1A1A;
+
+    --popover: #F5F1ED;
+    --popover-foreground: #1A1A1A;
+
+    --primary: #2D2D2D;
+    --primary-foreground: #E8E4DF;
+
+    --secondary: #D9D3CC;
+    --secondary-foreground: #1A1A1A;
+
+    --muted: #B5AFA6;
+    --muted-foreground: #4A4A4A;
+
+    --accent: #3A3A3A;
+    --accent-foreground: #E8E4DF;
+
+    --destructive: #DC2626;
+    --destructive-foreground: #F5F1ED;
+
+    --border: #C4BFB8;
+    --input: #F5F1ED;
+    --ring: #2D2D2D;
+
+    --sidebar-background: #EFE9E0;
+    --sidebar-foreground: #1A1A1A;
+    --sidebar-primary: #2D2D2D;
+    --sidebar-primary-foreground: #E8E4DF;
+    --sidebar-accent: #D9D3CC;
+    --sidebar-accent-foreground: #1A1A1A;
+    --sidebar-border: #C4BFB8;
+    --sidebar-ring: #2D2D2D;
+
+    /* Custom tokens */
+    --cream: #E8E4DF;
+    --cream-foreground: #1A1A1A;
+  }
+  .dark {
+    --background: #0A0A0A;
+    --foreground: #F5F3F0;
+    --card: #151515;
+    --card-foreground: #F5F3F0;
+    --popover: #151515;
+    --popover-foreground: #F5F3F0;
+    --primary: #E8E4DF;
+    --primary-foreground: #0A0A0A;
+    --secondary: #1F1F1F;
+    --secondary-foreground: #F5F3F0;
+    --muted: #262626;
+    --muted-foreground: #9D9692;
+    --accent: #E8E4DF;
+    --accent-foreground: #0A0A0A;
+    --destructive: #DC2626;
+    --destructive-foreground: #F5F3F0;
+    --border: #333333;
+    --input: #333333;
+    --ring: #E8E4DF;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(135deg, var(--foreground) 0%, var(--muted-foreground) 100%);
+  }
+
+  .hover-lift {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }

@@ -25,3 +25,51 @@ export const posts = createTable(
   }),
   (t) => [index("name_idx").on(t.name)],
 );
+
+export const ideas = createTable(
+  "idea",
+  (d) => ({
+    id: d.integer({ mode: "number" }).primaryKey({ autoIncrement: true }),
+    title: d.text({ length: 256 }).notNull(),
+    description: d.text().notNull(),
+    category: d
+      .text({
+        enum: [
+          "WEBDEV",
+          "NETWORKING",
+          "MICROCONTROLLERS",
+          "DATA SCIENCE",
+          "MOBILE",
+          "AI/ML",
+          "SECURITY",
+        ],
+      })
+      .notNull(),
+    difficulty: d
+      .text({
+        enum: ["Beginner", "Intermediate", "Advanced"],
+      })
+      .notNull(),
+    technologies: d.text().default("[]").notNull(), // JSON stringified array
+    features: d.text().default("[]").notNull(), // JSON stringified array
+    learningOutcomes: d.text().default("[]").notNull(), // JSON stringified array
+    timeEstimate: d.text({ length: 100 }).default("").notNull(),
+    userId: d.text().notNull(), // Clerk user ID
+    status: d
+      .text({
+        enum: ["pending", "approved", "rejected"],
+      })
+      .default("pending")
+      .notNull(),
+    createdAt: d
+      .integer({ mode: "timestamp" })
+      .default(sql`(unixepoch())`)
+      .notNull(),
+    updatedAt: d.integer({ mode: "timestamp" }).$onUpdate(() => new Date()),
+  }),
+  (t) => [
+    index("ideas_user_idx").on(t.userId),
+    index("ideas_category_idx").on(t.category),
+    index("ideas_status_idx").on(t.status),
+  ],
+);
