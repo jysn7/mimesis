@@ -29,6 +29,25 @@ export default function Header() {
 
       <div className="flex items-center gap-4">
         <ThemeToggle />
+        <Link
+          href="/auth"
+          className="px-4 py-2 text-sm font-medium rounded-lg transition-colors"
+          style={{
+            color: 'var(--foreground)',
+            borderWidth: '1px',
+            borderColor: 'var(--border)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--accent)';
+            e.currentTarget.style.borderColor = 'var(--accent)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'transparent';
+            e.currentTarget.style.borderColor = 'var(--border)';
+          }}
+        >
+          Sign In
+        </Link>
         <motion.div
           className="relative overflow-hidden"
           whileHover="hover"

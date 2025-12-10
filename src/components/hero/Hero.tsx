@@ -10,7 +10,7 @@ export default function Hero() {
   const animationDelay = isOnboarding ? 5.4 : 0;
 
   return (
-    <section className="relative min-h-[60vh] flex flex-col justify-center pt-24 pb-12 px-6">
+    <section className="relative min-h-[60vh] flex flex-col justify-center pt-24 pb-12 mb-32 px-12">
       {/* Main Title */}
       <motion.h1
         initial={{ opacity: 0, y: 40 }}
@@ -20,7 +20,7 @@ export default function Hero() {
           duration: 0.8, 
           ease: [0.16, 1, 0.3, 1] 
         }}
-        className="font-display text-[clamp(5rem,18vw,14rem)] leading-[0.85] text-foreground"
+        className="font-display font-semibold tracking-tight text-[clamp(5rem,18vw,14rem)] leading-[0.85]  text-foreground"
       >
         MIMESIS
       </motion.h1>
@@ -31,7 +31,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: animationDelay + 0.4, duration: 0.6 }}
-          className="text-sm mt-14 text-muted-foreground"
+          className="text-sm pl-4 mt-14 text-muted-foreground"
         >
           Start building what matters.
         </motion.p>

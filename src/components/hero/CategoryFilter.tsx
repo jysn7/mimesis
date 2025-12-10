@@ -58,7 +58,7 @@ export default function CategoryFilter({
       className="px-6 py-8 space-y-6"
     >
       {/* Search Bar */}
-      <div className="relative rounded-lg max-w-md">
+      <div className="relative backdrop-blur rounded-lg max-w-md">
         <Search
           size={16}
           className="absolute left-4 top-1/2 -translate-y-1/2"
@@ -69,7 +69,7 @@ export default function CategoryFilter({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search projects..."
-          className="w-full rounded-lg bg-transparent pl-11 pr-4 py-3 text-sm transition-colors"
+          className="w-full  rounded-lg bg-transparent pl-11 pr-4 py-3 text-sm transition-colors"
           style={{
             borderWidth: '1px',
             borderColor: 'var(--border)',
@@ -107,7 +107,7 @@ export default function CategoryFilter({
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: animationDelay + 0.7 + index * 0.03 }}
               onClick={() => onCategoryChange(category)}
-              className="px-4 rounded-lg py-2 text-xs font-medium cursor-pointer"
+              className="px-4 backdrop-blur rounded-lg py-2 text-xs font-medium cursor-pointer"
               style={activeCategory === category ? {
                 backgroundColor: 'var(--foreground)',
                 color: 'var(--background)',

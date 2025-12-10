@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/prefer-nullish-coalescing */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access */
 "use client";
 
 import { useState } from "react";
@@ -116,11 +116,11 @@ export default function AddProject() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             onClick={() => router.push("/")}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground cursor-pointer"
-            whileHover={{ x: -4, color: 'var(--foreground)' }}
+            className="inline-flex mb-12 items-center gap-2 text-sm text-muted-foreground cursor-pointer"
+            whileHover={{ x: -8, color: 'var(--foreground)' }}
             whileTap={{ scale: 0.95 }}
           >
-            <motion.div whileHover={{ x: -3 }}>
+            <motion.div whileHover={{ x: -8 }}>
               <ArrowLeft size={16} />
             </motion.div>
             Back to projects
@@ -213,7 +213,8 @@ export default function AddProject() {
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full bg-transparent border border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                  className="w-full bg-transparent border rounded-lg border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                  style={{ borderRadius: '0.5rem' }}
                   placeholder="Enter project title..."
                 />
               </div>
@@ -225,7 +226,8 @@ export default function AddProject() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={5}
-                  className="w-full bg-transparent border border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors resize-none"
+                  className="w-full bg-transparent border rounded-lg border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors resize-none"
+                  style={{ borderRadius: '0.5rem' }}
                   placeholder="Describe the project idea in detail..."
                 />
               </div>
@@ -237,7 +239,8 @@ export default function AddProject() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-background border border-foreground/20 px-4 py-3 text-foreground focus:border-foreground focus:outline-none transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background border rounded-lg border-foreground/20 px-4 py-3 text-foreground focus:border-foreground focus:outline-none transition-colors appearance-none cursor-pointer"
+                    style={{ borderRadius: '0.5rem' }}
                   >
                     {categories.filter(c => c !== "ALL").map((cat) => (
                       <option key={cat} value={cat}>{cat}</option>
@@ -250,7 +253,8 @@ export default function AddProject() {
                   <select
                     value={formData.difficulty}
                     onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as "Beginner" | "Intermediate" | "Advanced" })}
-                    className="w-full bg-background border border-foreground/20 px-4 py-3 text-foreground focus:border-foreground focus:outline-none transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background border rounded-lg border-foreground/20 px-4 py-3 text-foreground focus:border-foreground focus:outline-none transition-colors appearance-none cursor-pointer"
+                    style={{ borderRadius: '0.5rem' }}
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -266,7 +270,8 @@ export default function AddProject() {
                   type="text"
                   value={formData.timeEstimate}
                   onChange={(e) => setFormData({ ...formData, timeEstimate: e.target.value })}
-                  className="w-full bg-transparent border border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                  className="w-full bg-transparent border rounded-lg border-foreground/20 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                  style={{ borderRadius: '0.5rem' }}
                   placeholder="e.g., 3-4 weeks"
                 />
               </div>
@@ -287,15 +292,17 @@ export default function AddProject() {
                     value={newTech}
                     onChange={(e) => setNewTech(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTech())}
-                    className="flex-1 bg-transparent border border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    className="flex-1 bg-transparent border rounded-lg border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    style={{ borderRadius: '0.5rem' }}
                     placeholder="Add technology..."
                   />
                   <motion.button
                     type="button"
                     onClick={handleAddTech}
-                    className="px-4 py-2 border text-foreground cursor-pointer"
+                    className="px-4 py-2 border rounded-lg text-foreground cursor-pointer"
                     style={{
                       borderColor: 'var(--border)',
+                      borderRadius: '0.5rem'
                     }}
                     whileHover={{ 
                       scale: 1.08,
@@ -318,7 +325,7 @@ export default function AddProject() {
                 </div>
                 <div className="flex flex-wrap gap-2 min-h-10">
                   {technologies.map((tech) => (
-                    <span key={tech} className="px-3 py-1 text-xs border border-foreground/20 text-muted-foreground flex items-center gap-2">
+                    <span key={tech} className="px-3 py-1 text-xs border rounded-lg border-foreground/20 text-muted-foreground flex items-center gap-2" style={{ borderRadius: '0.375rem' }}>
                       {tech}
                       <button type="button" onClick={() => setTechnologies(technologies.filter(t => t !== tech))} className="hover:text-foreground cursor-pointer">
                         <X size={12} />
@@ -337,15 +344,17 @@ export default function AddProject() {
                     value={newFeature}
                     onChange={(e) => setNewFeature(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), handleAddFeature())}
-                    className="flex-1 bg-transparent border border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    className="flex-1 bg-transparent border rounded-lg border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    style={{ borderRadius: '0.5rem' }}
                     placeholder="Add feature..."
                   />
                   <motion.button
                     type="button"
                     onClick={handleAddFeature}
-                    className="px-4 py-2 border text-foreground cursor-pointer"
+                    className="px-4 py-2 border rounded-lg text-foreground cursor-pointer"
                     style={{
                       borderColor: 'var(--border)',
+                      borderRadius: '0.5rem'
                     }}
                     whileHover={{ 
                       scale: 1.08,
@@ -368,7 +377,7 @@ export default function AddProject() {
                 </div>
                 <div className="flex flex-wrap gap-2 min-h-10">
                   {features.map((feature) => (
-                    <span key={feature} className="px-3 py-1 text-xs border border-foreground/20 text-muted-foreground flex items-center gap-2">
+                    <span key={feature} className="px-3 py-1 text-xs border rounded-lg border-foreground/20 text-muted-foreground flex items-center gap-2" style={{ borderRadius: '0.375rem' }}>
                       {feature}
                       <button type="button" onClick={() => setFeatures(features.filter(f => f !== feature))} className="hover:text-foreground cursor-pointer">
                         <X size={12} />
@@ -387,15 +396,17 @@ export default function AddProject() {
                     value={newOutcome}
                     onChange={(e) => setNewOutcome(e.target.value)}
                     onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), handleAddOutcome())}
-                    className="flex-1 bg-transparent border border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    className="flex-1 bg-transparent border rounded-lg border-foreground/20 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-foreground focus:outline-none transition-colors"
+                    style={{ borderRadius: '0.5rem' }}
                     placeholder="Add learning outcome..."
                   />
                   <motion.button
                     type="button"
                     onClick={handleAddOutcome}
-                    className="px-4 py-2 border text-foreground cursor-pointer"
+                    className="px-4 py-2 border rounded-lg text-foreground cursor-pointer"
                     style={{
                       borderColor: 'var(--border)',
+                      borderRadius: '0.5rem'
                     }}
                     whileHover={{ 
                       scale: 1.08,
@@ -418,7 +429,7 @@ export default function AddProject() {
                 </div>
                 <div className="flex flex-wrap gap-2 min-h-10">
                   {learningOutcomes.map((outcome) => (
-                    <span key={outcome} className="px-3 py-1 text-xs border border-foreground/20 text-muted-foreground flex items-center gap-2">
+                    <span key={outcome} className="px-3 py-1 text-xs border rounded-lg border-foreground/20 text-muted-foreground flex items-center gap-2" style={{ borderRadius: '0.375rem' }}>
                       {outcome}
                       <button type="button" onClick={() => setLearningOutcomes(learningOutcomes.filter(o => o !== outcome))} className="hover:text-foreground cursor-pointer">
                         <X size={12} />

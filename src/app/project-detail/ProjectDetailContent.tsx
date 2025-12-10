@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, Clock, Layers, Target, Zap, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Clock, Layers, Target, Zap } from "lucide-react";
 import type { Project } from "../../data/project";
 import { projects } from "../../data/project";
 
@@ -36,7 +36,7 @@ export default function ProjectDetailContent() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
         onClick={() => router.push("/")}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12"
+        className="inline-flex rounded-lg items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12"
       >
         <ArrowLeft size={16} />
         Back to projects
@@ -57,7 +57,7 @@ export default function ProjectDetailContent() {
               {project.category}
             </span>
             <span
-              className={`text-xs px-3 py-1 border ${
+              className={`text-xs px-3 py-1 rounded border ${
                 project.difficulty === "Beginner"
                   ? "border-green-500/50 text-green-400"
                   : project.difficulty === "Intermediate"
@@ -97,7 +97,7 @@ export default function ProjectDetailContent() {
           transition={{ delay: 0.4, duration: 0.5 }}
           className="lg:col-span-4"
         >
-          <div className="border border-foreground/20 p-6 bg-card/50">
+          <div className="border backdrop-blur rounded-lg border-foreground/20 p-6 bg-card/50" style={{ borderRadius: '0.5rem' }}>
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-foreground/10">
               <Clock size={18} className="text-muted-foreground" />
               <div>
@@ -135,14 +135,14 @@ export default function ProjectDetailContent() {
               </div>
             </div>
 
-            <motion.button
+            {/* <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full mt-6 py-3 bg-foreground text-background text-sm font-medium flex items-center justify-center gap-2 hover:bg-foreground/90 transition-colors"
             >
               Start Building
               <ArrowUpRight size={14} />
-            </motion.button>
+            </motion.button> */}
           </div>
         </motion.div>
       </div>
@@ -154,10 +154,11 @@ export default function ProjectDetailContent() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.5 }}
-          className="border border-foreground/10 p-6 bg-card/30"
+          className="border rounded-lg backdrop-blur  border-foreground/10 p-6 bg-card/30"
+          style={{ borderRadius: '0.5rem' }}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center">
+            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center" style={{ borderRadius: '0.375rem' }}>
               <Layers size={18} className="text-foreground" />
             </div>
             <h3 className="font-display text-lg text-foreground">Technologies</h3>
@@ -170,6 +171,7 @@ export default function ProjectDetailContent() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6 + idx * 0.05 }}
                 className="px-3 py-1.5 text-xs border border-foreground/20 text-muted-foreground hover:border-foreground/50 hover:text-foreground transition-colors cursor-default"
+                style={{ borderRadius: '0.375rem' }}
               >
                 {tech}
               </motion.span>
@@ -182,10 +184,11 @@ export default function ProjectDetailContent() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.5 }}
-          className="border border-foreground/10 p-6 bg-card/30"
+          className="border rounded-lg backdrop-blur  border-foreground/10 p-6 bg-card/30"
+          style={{ borderRadius: '0.5rem' }}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center">
+            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center" style={{ borderRadius: '0.375rem' }}>
               <Zap size={18} className="text-foreground" />
             </div>
             <h3 className="font-display text-lg text-foreground">Key Features</h3>
@@ -199,7 +202,7 @@ export default function ProjectDetailContent() {
                 transition={{ delay: 0.7 + idx * 0.05 }}
                 className="text-sm text-muted-foreground flex items-start gap-3"
               >
-                <span className="w-1.5 h-1.5 bg-foreground/40 rounded-full mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 bg-foreground/40 rounded-full mt-2 shrink-0" style={{ borderRadius: '9999px' }} />
                 {feature}
               </motion.li>
             ))}
@@ -211,10 +214,11 @@ export default function ProjectDetailContent() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.5 }}
-          className="border border-foreground/10 p-6 bg-card/30 md:col-span-2 lg:col-span-1"
+          className="border backdrop-blur rounded-lg border-foreground/10 p-6 bg-card/30 md:col-span-2 lg:col-span-1"
+          style={{ borderRadius: '0.5rem' }}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center">
+            <div className="w-10 h-10 border border-foreground/20 flex items-center justify-center" style={{ borderRadius: '0.375rem' }}>
               <Target size={18} className="text-foreground" />
             </div>
             <h3 className="font-display text-lg text-foreground">Learning Outcomes</h3>
@@ -226,7 +230,8 @@ export default function ProjectDetailContent() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 + idx * 0.05 }}
-                className="text-sm text-muted-foreground p-3 bg-secondary/50 border border-foreground/5"
+                className="text-sm text-muted-foreground p-3 bg-secondary/50 border rounded-lg border-foreground/5"
+                style={{ borderRadius: '0.5rem' }}
               >
                 {outcome}
               </motion.div>

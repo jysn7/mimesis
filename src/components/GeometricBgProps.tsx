@@ -98,13 +98,13 @@ export default function GeometricBackground({ variant = "default" }: GeometricBa
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 1 }}
-        className="absolute top-[15%] right-[8%] w-24 h-24 border border-foreground/15 rotate-45"
+        className="absolute top-[15%] right-[8%] w-24 h-24 border border-foreground/15"
       />
       <motion.div
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 1.1 }}
-        className="absolute top-[18%] right-[10%] w-16 h-16 border border-foreground/10 rotate-45"
+        className="absolute top-[18%] right-[10%] w-16 h-16 border border-foreground/5"
       />
       <motion.div
         initial={{ opacity: 0, scale: 0 }}
@@ -112,15 +112,15 @@ export default function GeometricBackground({ variant = "default" }: GeometricBa
         transition={{ duration: 0.8, delay: 1.2 }}
         className="absolute bottom-[25%] left-[5%] w-32 h-32 border border-foreground/12 rounded-full"
       />
-      <motion.div
+      {/* <motion.div
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 1.3 }}
         className="absolute bottom-[28%] left-[7%] w-20 h-20 border border-foreground/10 rounded-full"
-      />
+      /> */}
 
       {/* Triangle shapes */}
-      <motion.svg
+      {/* <motion.svg
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.4 }}
@@ -128,9 +128,9 @@ export default function GeometricBackground({ variant = "default" }: GeometricBa
         viewBox="0 0 100 100"
       >
         <polygon points="50,10 90,90 10,90" fill="none" stroke="currentColor" strokeWidth="1" />
-      </motion.svg>
+      </motion.svg> */}
 
-      <motion.svg
+      {/* <motion.svg
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.5 }}
@@ -138,7 +138,7 @@ export default function GeometricBackground({ variant = "default" }: GeometricBa
         viewBox="0 0 100 100"
       >
         <polygon points="50,10 90,90 10,90" fill="none" stroke="currentColor" strokeWidth="1" />
-      </motion.svg>
+      </motion.svg> */}
 
       {/* Small dots */}
       {variant !== "sparse" && (
